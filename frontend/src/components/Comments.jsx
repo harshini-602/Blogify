@@ -4,6 +4,7 @@ import { useAuth } from '../context/AuthContext';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import { motion } from 'framer-motion';
+import { Favorite, FavoriteBorder, Reply, Delete, Close, ChatBubbleOutline, Refresh } from '@mui/icons-material';
 
 const CommentItem = ({ comment, onDelete, onLike, onReply, currentUser }) => {
   const isAuthor = currentUser && comment.userId?._id === currentUser._id;
@@ -36,7 +37,7 @@ const CommentItem = ({ comment, onDelete, onLike, onReply, currentUser }) => {
           </div>
 
           {/* Content */}
-          <div 
+          <div
             className="text-slate-700 dark:text-slate-300 leading-relaxed mb-2 prose prose-sm dark:prose-invert max-w-none
               prose-p:my-1 prose-a:text-blue-600 dark:prose-a:text-blue-400 hover:prose-a:underline"
             dangerouslySetInnerHTML={{ __html: comment.content }}
@@ -48,14 +49,13 @@ const CommentItem = ({ comment, onDelete, onLike, onReply, currentUser }) => {
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               onClick={() => onLike(comment._id)}
-              className={`flex items-center gap-1 text-sm transition-colors ${
-                isLiked 
-                  ? 'text-red-500 hover:text-red-600 dark:text-red-400 dark:hover:text-red-300' 
+              className={`flex items-center gap-1 text-sm transition-colors ${isLiked
+                  ? 'text-red-500 hover:text-red-600 dark:text-red-400 dark:hover:text-red-300'
                   : 'text-slate-500 hover:text-red-500 dark:text-slate-400 dark:hover:text-red-400'
-              }`}
+                }`}
             >
               <span className="material-symbols-outlined text-base">
-                {isLiked ? 'favorite' : 'favorite_border'}
+                {isLiked ? <Favorite className="text-base" /> : <FavoriteBorder className="text-base" />}
               </span>
               <span>{comment.likes?.length || 0}</span>
             </motion.button>
@@ -66,7 +66,7 @@ const CommentItem = ({ comment, onDelete, onLike, onReply, currentUser }) => {
               onClick={() => onReply(comment._id)}
               className="flex items-center gap-1 text-sm text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 transition-colors"
             >
-              <span className="material-symbols-outlined text-base">reply</span>
+              <Reply className="text-base" />
               <span>Reply</span>
             </motion.button>
 
@@ -77,7 +77,7 @@ const CommentItem = ({ comment, onDelete, onLike, onReply, currentUser }) => {
                 onClick={() => onDelete(comment._id)}
                 className="flex items-center gap-1 text-sm text-slate-500 hover:text-red-500 dark:text-slate-400 dark:hover:text-red-400 transition-colors ml-auto"
               >
-                <span className="material-symbols-outlined text-base">delete</span>
+                <Delete className="text-base" />
                 <span>Delete</span>
               </motion.button>
             )}
@@ -216,7 +216,7 @@ const Comments = ({ postId }) => {
         >
           {replyTo && (
             <div className="mb-4 flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400 bg-blue-50 dark:bg-blue-900/20 p-3 rounded-lg border border-blue-200 dark:border-blue-700">
-              <span className="material-symbols-outlined text-base">reply</span>
+              <Reply className="text-base" />
               <span>Replying to comment</span>
               <button
                 type="button"
@@ -226,12 +226,12 @@ const Comments = ({ postId }) => {
                 }}
                 className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 ml-auto"
               >
-                <span className="material-symbols-outlined text-base">close</span>
+                <Close className="text-base" />
               </button>
             </div>
           )}
-          
-            <div className="flex gap-2">
+
+          <div className="flex gap-2">
             {/* User Avatar */}
             <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center flex-shrink-0">
               <span className="text-sm font-bold text-white uppercase">
@@ -303,7 +303,7 @@ const Comments = ({ postId }) => {
           className="flex justify-center py-12"
         >
           <div className="flex items-center gap-2 text-slate-600 dark:text-slate-400">
-            <span className="material-symbols-outlined animate-spin">refresh</span>
+            <Refresh className="animate-spin" />
             <span>Loading comments...</span>
           </div>
         </motion.div>
@@ -316,7 +316,7 @@ const Comments = ({ postId }) => {
               transition={{ duration: 0.3 }}
               className="text-center py-12"
             >
-              <span className="material-symbols-outlined text-5xl text-slate-300 dark:text-slate-600 mb-3 block">chat_bubble_outline</span>
+              <ChatBubbleOutline className="text-5xl text-slate-300 dark:text-slate-600 mb-3 block" />
               <p className="text-slate-500 dark:text-slate-400">No comments yet. Be the first to comment!</p>
             </motion.div>
           ) : (

@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import Loader from '../components/Loader';
 import axios from '../api/axios';
-import { FiEdit2, FiThumbsUp, FiThumbsDown, FiMessageCircle, FiPlusCircle, FiLogOut } from 'react-icons/fi';
+import { Edit, ThumbUp, ThumbDown, ChatBubbleOutline, AddCircleOutline, Logout, BarChart, Assessment } from '@mui/icons-material';
 import { motion } from 'framer-motion';
 
 
@@ -91,13 +91,19 @@ const Profile = () => {
               onClick={logout}
               className="flex items-center gap-2 px-5 py-2 rounded-full bg-slate-200 text-slate-700 font-semibold shadow hover:bg-slate-300 transition-all duration-200 hover:scale-105"
             >
-              <FiLogOut /> Logout
+              <Logout /> Logout
             </button>
             <button
               onClick={() => navigate('/create-post')}
               className="flex items-center gap-2 px-5 py-2 rounded-full bg-emerald-400 text-white font-semibold shadow hover:bg-emerald-500 transition-all duration-200 hover:scale-105 animate-bounce-slow"
             >
-              <FiPlusCircle /> Create Post
+              <AddCircleOutline /> Create Post
+            </button>
+            <button
+              onClick={() => navigate('/statistics')}
+              className="flex items-center gap-2 px-5 py-2 rounded-full bg-blue-500 text-white font-semibold shadow hover:bg-blue-600 transition-all duration-200 hover:scale-105"
+            >
+              <Assessment /> View Statistics
             </button>
           </div>
           {/* Followers/Following Section */}
@@ -152,7 +158,7 @@ const Profile = () => {
                 <th className="py-3 px-4 text-center">Likes</th>
                 <th className="py-3 px-4 text-center">Dislikes</th>
                 <th className="py-3 px-4 text-center">Comments</th>
-                <th className="py-3 px-4 text-center">Edit</th>
+                <th className="py-3 px-4 text-center">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -176,22 +182,31 @@ const Profile = () => {
                   </td>
                   <td className="py-3 px-4">{new Date(post.createdAt).toLocaleDateString()}</td>
                   <td className="py-3 px-4 text-center text-emerald-600 font-bold">
-                    <span className="inline-flex items-center gap-1"><FiThumbsUp />{post.likes ? post.likes.length : 0}</span>
+                    <span className="inline-flex items-center gap-1"><ThumbUp />{post.likes ? post.likes.length : 0}</span>
                   </td>
                   <td className="py-3 px-4 text-center text-rose-500 font-bold">
-                    <span className="inline-flex items-center gap-1"><FiThumbsDown />{post.dislikes ? post.dislikes.length : 0}</span>
+                    <span className="inline-flex items-center gap-1"><ThumbDown />{post.dislikes ? post.dislikes.length : 0}</span>
                   </td>
                   <td className="py-3 px-4 text-center text-slate-500 font-bold">
-                    <span className="inline-flex items-center gap-1"><FiMessageCircle />{post.commentsCount || 0}</span>
+                    <span className="inline-flex items-center gap-1"><ChatBubbleOutline />{post.commentsCount || 0}</span>
                   </td>
                   <td className="py-3 px-4 text-center">
-                    <button
-                      className="p-2 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-700 shadow transition-all duration-150 hover:scale-110"
-                      title="Edit Post"
-                      onClick={() => navigate(`/edit/${post._id}`)}
-                    >
-                      <FiEdit2 />
-                    </button>
+                    <div className="flex items-center justify-center gap-2">
+                      <button
+                        className="p-2 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-700 shadow transition-all duration-150 hover:scale-110"
+                        title="Edit Post"
+                        onClick={() => navigate(`/edit/${post._id}`)}
+                      >
+                        <Edit />
+                      </button>
+                      <button
+                        className="p-2 rounded-full bg-blue-100 hover:bg-blue-200 text-blue-700 shadow transition-all duration-150 hover:scale-110"
+                        title="View Analytics"
+                        onClick={() => navigate(`/post-analytics/${post._id}`)}
+                      >
+                        <BarChart />
+                      </button>
+                    </div>
                   </td>
                 </tr>
               ))}
@@ -217,3 +232,4 @@ const Profile = () => {
 };
 
 export default Profile;
+

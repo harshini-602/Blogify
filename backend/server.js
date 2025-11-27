@@ -9,7 +9,7 @@ require('dotenv').config({ path: path.resolve(__dirname, '.env') });
 const app = express();
 
 const PORT = process.env.PORT || 5000;
-const MONGO_URI = process.env.MONGO_URI;
+const MONGO_URI = process.env.MONGO_URI ;
 
 // Connect to MongoDB
 if (!MONGO_URI) {
@@ -24,7 +24,7 @@ if (!MONGO_URI) {
 // Configure CORS to allow credentials and reflect the requesting origin
 const frontendOrigin = process.env.FRONTEND_URL || 'http://localhost:3000';
 const corsOptions = {
-  origin: function(origin, callback) {
+  origin: function (origin, callback) {
     // allow requests with no origin (like mobile apps, curl, Postman)
     if (!origin) return callback(null, true);
     if (origin === frontendOrigin) return callback(null, true);
@@ -32,8 +32,8 @@ const corsOptions = {
     return callback(new Error('CORS policy: This origin is not allowed'), false);
   },
   credentials: true,
-  methods: ['GET','HEAD','PUT','PATCH','POST','DELETE','OPTIONS'],
-  allowedHeaders: ['Content-Type','Authorization']
+  methods: ['GET', 'HEAD', 'PUT', 'PATCH', 'POST', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization']
 };
 app.use(cors(corsOptions));
 app.use((req, res, next) => {
@@ -49,12 +49,15 @@ const postRoutes = require('./routes/post');
 const categoryRoutes = require('./routes/category');
 const tagRoutes = require('./routes/tag');
 const commentRoutes = require('./routes/comment');
+const dashboardRoutes = require('./routes/dashboard');
 
 app.use('/api/users', userRoutes);
 app.use('/api/posts', postRoutes);
 app.use('/api/categories', categoryRoutes);
 app.use('/api/tags', tagRoutes);
 app.use('/api/comments', commentRoutes);
+app.use('/api/dashboard', dashboardRoutes);
+
 
 app.get('/', (req, res) => res.send('Blogify Backend'));
 

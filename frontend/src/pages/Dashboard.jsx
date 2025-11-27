@@ -1,14 +1,14 @@
 
 import React, { useEffect, useState, useRef, useContext } from 'react';
 import { useLocation } from 'react-router-dom';
-import { FiMenu, FiHome, FiFileText, FiPlusCircle, FiMessageCircle, FiBarChart2, FiSettings, FiLogOut, FiEye, FiEdit2, FiTrash2, FiThumbsUp, FiThumbsDown } from 'react-icons/fi';
+import { Menu, Home, Article, AddCircleOutline, ChatBubbleOutline, BarChart, Settings, Logout, Visibility, Edit, Delete, ThumbUp, ThumbDown } from '@mui/icons-material';
 import axios from '../api/axios';
 import Loader from '../components/Loader';
 import Card from '../components/Card';
 import { useAuth } from '../context/AuthContext';
 
 // Event context for dashboard refresh
-export const DashboardRefreshContext = React.createContext({ trigger: () => {}, subscribe: () => {} });
+export const DashboardRefreshContext = React.createContext({ trigger: () => { }, subscribe: () => { } });
 
 // Provider for dashboard refresh events
 export function DashboardRefreshProvider({ children }) {
@@ -30,11 +30,11 @@ export function DashboardRefreshProvider({ children }) {
 }
 
 const sidebarItems = [
-  { label: 'Dashboard Overview', icon: <FiHome />, key: 'overview' },
-  { label: 'My Posts', icon: <FiFileText />, key: 'posts' },
-  { label: 'Create New Post', icon: <FiPlusCircle />, key: 'create' },
-  { label: 'Settings', icon: <FiSettings />, key: 'settings' },
-  { label: 'Logout', icon: <FiLogOut />, key: 'logout' },
+  { label: 'Dashboard Overview', icon: <Home />, key: 'overview' },
+  { label: 'My Posts', icon: <Article />, key: 'posts' },
+  { label: 'Create New Post', icon: <AddCircleOutline />, key: 'create' },
+  { label: 'Settings', icon: <Settings />, key: 'settings' },
+  { label: 'Logout', icon: <Logout />, key: 'logout' },
 ];
 
 const statusColors = {
@@ -48,7 +48,7 @@ function Sidebar({ collapsed, onToggle, selected, onSelect }) {
       <div className="flex items-center justify-between px-4 py-4 border-b border-gray-800">
         {!collapsed && <span className="text-xl font-bold tracking-tight">Dashboard</span>}
         <button className="md:hidden" onClick={onToggle}>
-          <FiMenu size={22} />
+          <Menu sx={{ fontSize: 22 }} />
         </button>
       </div>
       <nav className="flex-1 mt-4">
@@ -72,11 +72,11 @@ function Sidebar({ collapsed, onToggle, selected, onSelect }) {
 
 function SummaryCards({ stats }) {
   const cards = [
-    { label: 'Total Posts', value: stats?.totalPosts || 0, icon: <FiFileText className="text-blue-500" /> },
-    { label: 'Total Likes', value: stats?.totalLikes || 0, icon: <FiThumbsUp className="text-green-500" /> },
-    { label: 'Total Dislikes', value: stats?.totalDislikes || 0, icon: <FiThumbsDown className="text-red-500" /> },
-    { label: 'Total Comments', value: stats?.totalComments || 0, icon: <FiMessageCircle className="text-pink-500" /> },
-    { label: 'Avg. Read Time (min)', value: stats?.avgReadTime || 0, icon: <FiBarChart2 className="text-yellow-500" /> },
+    { label: 'Total Posts', value: stats?.totalPosts || 0, icon: <Article className="text-blue-500" /> },
+    { label: 'Total Likes', value: stats?.totalLikes || 0, icon: <ThumbUp className="text-green-500" /> },
+    { label: 'Total Dislikes', value: stats?.totalDislikes || 0, icon: <ThumbDown className="text-red-500" /> },
+    { label: 'Total Comments', value: stats?.totalComments || 0, icon: <ChatBubbleOutline className="text-pink-500" /> },
+    { label: 'Avg. Read Time (min)', value: stats?.avgReadTime || 0, icon: <BarChart className="text-yellow-500" /> },
   ];
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 mb-8">
@@ -158,13 +158,13 @@ function PostsTable({ posts }) {
                 <td className="py-2 px-4">{post.readTime} min</td>
                 <td className="py-2 px-4 flex gap-2">
                   <button className="p-1 rounded hover:bg-blue-100 transition" title="Edit">
-                    <FiEdit2 />
+                    <Edit />
                   </button>
                   <button className="p-1 rounded hover:bg-green-100 transition" title="View">
-                    <FiEye />
+                    <Visibility />
                   </button>
                   <button className="p-1 rounded hover:bg-red-100 transition" title="Delete">
-                    <FiTrash2 />
+                    <Delete />
                   </button>
                 </td>
               </tr>
@@ -274,7 +274,7 @@ function Dashboard() {
           onClick={handleCreate}
           className="fixed z-40 bottom-8 right-8 bg-gradient-to-r from-green-400 to-blue-500 text-white px-6 py-3 rounded-full shadow-lg hover:scale-105 hover:shadow-xl transition-all font-semibold text-lg"
         >
-          <FiPlusCircle className="inline mr-2" /> Create New Post
+          <AddCircleOutline className="inline mr-2" /> Create New Post
         </button>
         {/* Dashboard Overview */}
         {selected === 'overview' && (

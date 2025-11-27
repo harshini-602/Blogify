@@ -1,18 +1,12 @@
 const express = require('express');
 const { authenticate } = require('../middlewares/auth');
-const { getUserDashboard } = require('../controllers/dashboardController');
+const { getUserDashboard, getAnalytics, getPostAnalytics } = require('../controllers/dashboardController');
 
 const router = express.Router();
 
 router.get('/user', authenticate, getUserDashboard);
+router.get('/analytics', authenticate, getAnalytics);
+router.get('/post/:postId', authenticate, getPostAnalytics);
 
 module.exports = router;
-const express = require('express');
-const { authenticate } = require('../middlewares/auth');
-const { getUserDashboard } = require('../controllers/dashboardController');
 
-const router = express.Router();
-
-router.get('/user', authenticate, getUserDashboard);
-
-module.exports = router;

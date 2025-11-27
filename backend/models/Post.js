@@ -41,6 +41,23 @@ const postSchema = new mongoose.Schema({
     ref: 'User',
     default: []
   }],
+  views: [{
+    userId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User'
+    },
+    viewedAt: {
+      type: Date,
+      default: Date.now
+    },
+    timeSpent: {
+      type: Number,
+      default: 0
+    },
+    sessionId: String,
+    ip: String,
+    userAgent: String
+  }],
   createdAt: {
     type: Date,
     default: Date.now

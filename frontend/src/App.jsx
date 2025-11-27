@@ -14,6 +14,8 @@ import SinglePost from './pages/SinglePost';
 import Manage from './pages/Manage';
 import About from './pages/About';
 import Contact from './pages/Contact';
+import StatisticsPage from './pages/StatisticsPage';
+import PostAnalytics from './pages/PostAnalytics';
 import PrivateRoute from './components/PrivateRoute';
 
 function App() {
@@ -31,6 +33,8 @@ function App() {
             <Route path="/edit/:id" element={<PrivateRoute><CreateEditPost /></PrivateRoute>} />
             <Route path="/profile" element={<PrivateRoute><Profile /></PrivateRoute>} />
             <Route path="/users/:id" element={<PrivateRoute><UserProfile /></PrivateRoute>} />
+            <Route path="/statistics" element={<PrivateRoute><StatisticsPage /></PrivateRoute>} />
+            <Route path="/post-analytics/:postId" element={<PrivateRoute><PostAnalytics /></PrivateRoute>} />
             <Route path="/login" element={<Login />} />
             <Route path="/signup" element={<Signup />} />
             <Route path="/manage" element={<PrivateRoute><Manage /></PrivateRoute>} />
@@ -45,3 +49,4 @@ function App() {
 }
 
 export default App;
+
